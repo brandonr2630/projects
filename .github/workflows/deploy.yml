@@ -50,7 +50,8 @@ jobs:
           if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             FILES=$(git ls-files)
           else
-            FILES=$(git diff --name-only --diff-filter=ACM "$BEFORE" "$AFTER")
+            # --no-renames: list a renamed file under its new name as added, or it is never uploaded
+            FILES=$(git diff --name-only --no-renames --diff-filter=ACM "$BEFORE" "$AFTER")
           fi
 
           EXCLUDE="^\.github/|^\.cpanel\.yml$|^handoff\.md$|^CLAUDE\.md$"
